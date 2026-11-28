@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam rectangle {
+  BorderThickness 1.5
+}
+
+actor "Postman\n(cliente HTTP)" as PM
+
+rectangle "**controller**  (@RestController)\nClienteController\nProdutoController\nPedidoController" as CTRL
+rectangle "**repository**  (Spring Data JPA)\nClienteRepository\nProdutoRepository\nPedidoRepository" as REPO
+rectangle "**model**  (@Entity)\nCliente\nProduto\nPedido" as MODEL
+database "Banco relacional\n(H2 / MySQL)" as DB
+
+PM --> CTRL : requisições HTTP\ncom JSON
+CTRL --> REPO : chama
+REPO --> MODEL : manipula entidades
+REPO --> DB : Hibernate / JDBC
+@enduml

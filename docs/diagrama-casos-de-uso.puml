@@ -1,0 +1,69 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam nodesep 12
+skinparam ranksep 40
+skinparam packageStyle rectangle
+skinparam actorStyle stick
+skinparam usecase {
+  BorderThickness 1.2
+}
+skinparam rectangle {
+  BorderThickness 1.5
+}
+left to right direction
+
+actor "Usuário da API" as U
+
+rectangle "API REST – Baozi Store" {
+
+  package "Gerenciar Cliente" {
+    usecase "Cadastrar cliente" as C1
+    usecase "Listar clientes" as C2
+    usecase "Consultar cliente por ID" as C3
+    usecase "Atualizar cliente" as C4
+    usecase "Excluir cliente" as C5
+  }
+
+  package "Gerenciar Produto" {
+    usecase "Cadastrar produto" as P1
+    usecase "Listar produtos" as P2
+    usecase "Consultar produto por ID" as P3
+    usecase "Atualizar produto" as P4
+    usecase "Excluir produto" as P5
+  }
+
+  package "Gerenciar Pedido" {
+    usecase "Registrar pedido" as D1
+    usecase "Listar pedidos" as D2
+    usecase "Consultar pedido por ID" as D3
+    usecase "Atualizar pedido" as D4
+    usecase "Excluir pedido" as D5
+    usecase "Validar cliente,\nproduto e estoque" as V
+  }
+}
+
+U -- C1
+U -- C2
+U -- C3
+U -- C4
+U -- C5
+
+U -- P1
+U -- P2
+U -- P3
+U -- P4
+U -- P5
+
+U -- D1
+U -- D2
+U -- D3
+U -- D4
+U -- D5
+
+D1 ..> V : <<include>>
+D4 ..> V : <<include>>
+@enduml

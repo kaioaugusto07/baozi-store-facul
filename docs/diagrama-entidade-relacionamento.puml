@@ -1,0 +1,35 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide circle
+skinparam linetype ortho
+
+entity "CLIENTE" as CLIENTE {
+  * id : Long <<PK>>
+  --
+  * nome : String
+  * clienteDesde : LocalDate
+}
+
+entity "PRODUTO" as PRODUTO {
+  * id : Long <<PK>>
+  --
+  * nome : String
+  * preco : BigDecimal
+  * estoque : Boolean
+}
+
+entity "PEDIDO" as PEDIDO {
+  * id : Long <<PK>>
+  --
+  * clienteId : Long <<FK>>
+  * produtoId : Long <<FK>>
+  * quantidade : Integer
+}
+
+CLIENTE ||--o{ PEDIDO : faz
+PRODUTO ||--o{ PEDIDO : "vendido em"
+@enduml
