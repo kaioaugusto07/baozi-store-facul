@@ -28,7 +28,7 @@ mvnw.cmd spring-boot:run
 
 A API sobe em `http://localhost:8080`. Os dados do H2 ficam salvos na pasta `data/`. Console do banco: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:file:./data/baozidb`, usuário `sa`, senha vazia).
 
-### Usando MySQL (opcional)
+### Usando MySQL
 
 1. Tenha o MySQL rodando em `localhost:3306` (o banco `baozi_store` é criado automaticamente).
 2. Ajuste usuário/senha em `src/main/resources/application-mysql.properties` (a senha pode vir da variável de ambiente `MYSQL_PASSWORD`).
@@ -73,34 +73,3 @@ Para cada recurso (`/clientes`, `/produtos`, `/pedidos`):
 { "clienteId": 1, "produtoId": 1, "quantidade": 10 }
 ```
 
-### Regras e erros
-
-- Cliente: `nome` obrigatório; `clienteDesde` assume a data atual se omitido.
-- Produto: `nome` obrigatório, `preco` maior que zero, `estoque` (true/false) obrigatório.
-- Pedido: `clienteId`, `produtoId` e `quantidade` (mínimo 1) obrigatórios; cliente e produto precisam existir; o produto precisa estar com `estoque = true`.
-- Erros retornam JSON: 400 (validação), 404 (não encontrado), 409 (apagar cliente/produto que ainda tem pedidos), 422 (produto sem estoque).
-
-## Testes no Postman
-
-1. Importe `postman/BaoziStore.postman_collection.json`.
-2. Em **Variables** da coleção, troque `clienteNome` pelo seu nome seguido do RU (ex.: `Kaio1234567`) e, se quiser, `produtoNome`.
-3. Execute as pastas na ordem 1 a 4 (os IDs começam em 1 com o banco vazio). Para reiniciar do zero, pare a API e apague a pasta `data/`.
-
-## Diagramas
-
-- `docs/diagrama-casos-de-uso.png` - Caso de Uso UML
-- `docs/diagrama-entidade-relacionamento.png` - DER
-- `docs/diagrama-arquitetura-mvc.png` - Camadas do projeto
-
-Os arquivos `.puml` são o código-fonte dos diagramas (PlantUML).
-
-## Publicar no GitHub
-
-```bash
-git init
-git add .
-git commit -m "API REST Baozi Store"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/baozi-store.git
-git push -u origin main
-```
