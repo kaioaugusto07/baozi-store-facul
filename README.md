@@ -12,7 +12,6 @@ Trabalho de **Desenvolvimento Web Back-End** (Uninter). API REST simples para co
 | Postman | Sim | Para os testes e prints |
 | Maven | Não | O projeto traz o Maven Wrapper (`mvnw`), que baixa o Maven sozinho (precisa de internet na primeira vez) |
 | MySQL 8 | Não | Só se quiser usar o perfil `mysql`. Por padrão usa H2, sem instalar nada |
-| Git | Para publicar | Para enviar o código ao GitHub |
 
 IDEs como IntelliJ IDEA ou VS Code (com Extension Pack for Java) também abrem o projeto direto: basta importar a pasta como projeto Maven e executar a classe `BaoziStoreApplication`.
 
